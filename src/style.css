@@ -710,6 +710,7 @@ details label {
   color: var(--base);
   padding: 10px 16px;
   border-radius: 10px;
+  pointer-events: auto;
   z-index: 5;
 }
 .calbar {

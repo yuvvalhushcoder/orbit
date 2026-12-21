@@ -269,6 +269,19 @@ async function run(engine) {
         .getAttribute("aria-checked"),
       "false",
     );
+    // The undo toast waits while Undo has focus, then toasts close as usual.
+    await p.getByRole("checkbox", { name: "Buy oat milk" }).click();
+    await p.locator(".toast").getByRole("button", { name: /Undo/ }).focus();
+    await p.waitForTimeout(6500);
+    await p.keyboard.press("Enter");
+    await text("Undone").waitFor();
+    assert.equal(
+      await p
+        .getByRole("checkbox", { name: "Buy oat milk" })
+        .getAttribute("aria-checked"),
+      "false",
+    );
+    await p.locator(".toast:empty").waitFor({ state: "attached" });
     await plants.locator(".row").click();
     await click("Delete");
     await click("Delete permanently");
